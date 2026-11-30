@@ -1,8 +1,8 @@
 package com.backend.organization.mapper;
 
 
-import com.backend.organization.dto.BranchResponse;
-import com.backend.organization.dto.CreateBranchRequest;
+import com.backend.organization.dto.request.CreateBranchRequest;
+import com.backend.organization.dto.response.BranchResponse;
 import com.backend.organization.entity.BankBranch;
 import org.springframework.stereotype.Component;
 

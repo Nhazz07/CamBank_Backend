@@ -1,4 +1,4 @@
-package com.backend.organization.dto;
+package com.backend.organization.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

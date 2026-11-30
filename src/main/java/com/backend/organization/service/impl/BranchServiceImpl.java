@@ -1,8 +1,8 @@
 package com.backend.organization.service.impl;
 
 import com.backend.common.exception.ResourceNotFoundException;
-import com.backend.organization.dto.BranchResponse;
-import com.backend.organization.dto.CreateBranchRequest;
+import com.backend.organization.dto.request.CreateBranchRequest;
+import com.backend.organization.dto.response.BranchResponse;
 import com.backend.organization.entity.BankBranch;
 import com.backend.organization.mapper.BranchMapper;
 import com.backend.organization.repository.BankBranchRepository;

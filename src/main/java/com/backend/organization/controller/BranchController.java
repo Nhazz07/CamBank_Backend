@@ -1,8 +1,8 @@
 package com.backend.organization.controller;
 
 import com.backend.common.response.ApiResponse;
-import com.backend.organization.dto.BranchResponse;
-import com.backend.organization.dto.CreateBranchRequest;
+import com.backend.organization.dto.request.CreateBranchRequest;
+import com.backend.organization.dto.response.BranchResponse;
 import com.backend.organization.service.BranchService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;

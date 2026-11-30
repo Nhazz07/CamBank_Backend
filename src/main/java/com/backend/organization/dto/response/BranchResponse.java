@@ -1,4 +1,4 @@
-package com.backend.organization.dto;
+package com.backend.organization.dto.response;
 
 import java.time.Instant;
 
