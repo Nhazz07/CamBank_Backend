@@ -44,8 +44,11 @@ public class Employee extends AuditableEntity {
     @Column(name = "last_name", length = 100, nullable = false)
     private String lastName;
 
-    @Column(name = "kob_title", length = 100, nullable = false)
+    @Column(name = "job_title", length = 100, nullable = false)
     private String jobTitle;
+
+    @Column(name = "employee_number", length = 100, nullable = false)
+    private String employeeNumber;
 
     @Column(name = "phone_number", length = 100)
     private String phoneNumber;

@@ -9,7 +9,7 @@ import java.util.Optional;
 @Repository
 public interface EmployeeRepository extends JpaRepository<Employee, Long> {
     Optional<Employee> findByUserUserId(Long userId);
-    Optional<Employee> findByPhoneNumber(String phoneNumber);
-    boolean existsByPhoneNumber(String phoneNumber);
+    Optional<Employee> findByEmployeeNumber(String employeeNumber);
+    boolean existsByEmployeeNumber(String employeeNumber);
     boolean existsByUserUserId(Long userId);
 }

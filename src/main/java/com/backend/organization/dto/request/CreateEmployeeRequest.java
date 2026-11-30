@@ -37,7 +37,7 @@ public record CreateEmployeeRequest(
         String jobTitle,
 
         @Size(max = 30)
-        String phone,
+        String phoneNumber,
 
         @NotNull(message = "primary branch ID is required")
         Long branchId,
