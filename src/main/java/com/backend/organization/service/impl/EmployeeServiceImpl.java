@@ -10,6 +10,7 @@ import com.backend.iam.repository.RoleRepository;
 import com.backend.iam.repository.UserRepository;
 import com.backend.organization.dto.request.AssignBranchRequest;
 import com.backend.organization.dto.request.CreateEmployeeRequest;
+import com.backend.organization.dto.response.BranchAssignmentResponse;
 import com.backend.organization.dto.response.EmployeeResponse;
 import com.backend.organization.entity.BankBranch;
 import com.backend.organization.entity.Employee;
@@ -106,17 +107,46 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     @Transactional
-    public EmployeeResponse assignBranch(Long employeeId, AssignBranchRequest request) {
-        return null;
+    public BranchAssignmentResponse assignBranch(Long employeeId, AssignBranchRequest request) {
+        Employee employee = employeeRepository.findById(employeeId)
+                .orElseThrow(() -> new ResourceNotFoundException("Employee not found with id: " + employeeId));
+
+        BankBranch bankBranch = bankBranchRepository.findById(request.branchId())
+                .orElseThrow(() -> new ResourceNotFoundException("Branch not found with Id: " + request.branchId()));
+
+        Instant now = Instant.now();
+
+        // If assigning a new primary branch, close out the previous active branch
+        if(request.primary()){
+            staffBranchAssignmentRepository.findByEmployeeEmployeeIdAndPrimaryTrueAndAssignedUntilIsNull(employeeId)
+                    .ifPresent(existing-> {
+                        existing.setPrimary(false);
+                        existing.setAssignedUnit(now);
+                        staffBranchAssignmentRepository.save(existing);
+                    });
+        }
+
+        StaffBranchAssignment assignment = StaffBranchAssignment.builder()
+                .employee(employee)
+                .branch(bankBranch)
+                .primary(request.primary())
+                .assignedFrom(now)
+                .build();
+
+        return employeeMapper.toAssignmentResponse(staffBranchAssignmentRepository.save(assignment));
     }
 
     @Override
     public List<EmployeeResponse> getAllEmployee() {
-        return List.of();
+        return employeeRepository.findAll().stream()
+                .map(emp -> employeeMapper.toResponse(emp, staffBranchAssignmentRepository.findByEmployeeEmployeeId(emp.getEmployeeId()))).toList();
     }
 
     @Override
     public EmployeeResponse getEmployeeById(Long employeeId) {
-        return null;
+        Employee employee = employeeRepository.findById(employeeId)
+                .orElseThrow(() -> new ResourceNotFoundException("Employee not found with id: " + employeeId));
+        List<StaffBranchAssignment> assignments = staffBranchAssignmentRepository.findByEmployeeEmployeeId(employeeId);
+        return employeeMapper.toResponse(employee,assignments);
     }
 }
