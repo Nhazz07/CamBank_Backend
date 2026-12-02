@@ -5,6 +5,7 @@ import com.backend.iam.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
@@ -36,7 +37,7 @@ public class Customer extends AuditableEntity {
     private String lastName;
 
     @Column(name = "date_of_birth")
-    private LocalDateTime dateOfBirth;
+    private LocalDate dateOfBirth;
 
     @Column(name = "email", length = 255)
     private String email;
