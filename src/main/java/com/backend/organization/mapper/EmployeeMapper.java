@@ -20,7 +20,7 @@ public class EmployeeMapper {
                 assignment.getBranch().getBranchName(),
                 assignment.isPrimary(),
                 assignment.getAssignedFrom(),
-                assignment.getAssignedUnit()
+                assignment.getAssignedUntil()
         );
     }
 

@@ -34,6 +34,7 @@ public class EmployeeController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+
     @PostMapping("/{employeeId}/assignments")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<BranchAssignmentResponse>> assignBranch(

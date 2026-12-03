@@ -121,7 +121,7 @@ public class EmployeeServiceImpl implements EmployeeService {
             staffBranchAssignmentRepository.findByEmployeeEmployeeIdAndPrimaryTrueAndAssignedUntilIsNull(employeeId)
                     .ifPresent(existing-> {
                         existing.setPrimary(false);
-                        existing.setAssignedUnit(now);
+                        existing.setAssignedUntil(now);
                         staffBranchAssignmentRepository.save(existing);
                     });
         }

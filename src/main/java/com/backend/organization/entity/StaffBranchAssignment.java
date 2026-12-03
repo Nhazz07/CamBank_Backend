@@ -36,8 +36,8 @@ public class StaffBranchAssignment extends CreatableEntity {
     @Column(name = "assigned_from", nullable = false)
     private Instant assignedFrom;
 
-    @Column(name = "assigned_unit")
-    private Instant assignedUnit;
+    @Column(name = "assigned_until")
+    private Instant assignedUntil;
 
     @Override
     public boolean equals(Object o){
