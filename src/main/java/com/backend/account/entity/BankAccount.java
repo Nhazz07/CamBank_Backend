@@ -1,9 +1,11 @@
-package com.backend.product.entity;
+package com.backend.account.entity;
 
+import com.backend.account.enums.AccountStatus;
 import com.backend.common.entity.CreatableEntity;
 import com.backend.customer.entity.Customer;
 import com.backend.organization.entity.BankBranch;
-import com.backend.product.enums.AccountStatus;
+import com.backend.product.entity.AccountProduct;
+import com.backend.product.entity.Currency;
 import jakarta.persistence.*;
 import lombok.*;
 

@@ -1,4 +1,4 @@
-package com.backend.product.enums;
+package com.backend.account.enums;
 
 public enum AccountStatus {
     ACTIVE,
