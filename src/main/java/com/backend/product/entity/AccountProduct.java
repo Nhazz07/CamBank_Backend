@@ -32,7 +32,7 @@ public class AccountProduct extends CreatableEntity {
     private ProductType productType;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @Column(name = "currency_code", columnDefinition = "CHAR(3)", nullable = false)
+    @JoinColumn(name = "currency_code", columnDefinition = "CHAR(3)", nullable = false)
     private Currency currency;
 
     @Builder.Default
