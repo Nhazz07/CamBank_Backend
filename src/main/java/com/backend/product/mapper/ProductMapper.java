@@ -5,7 +5,9 @@ import com.backend.product.dto.response.CurrencyResponse;
 import com.backend.product.dto.response.ProductResponse;
 import com.backend.product.entity.AccountProduct;
 import com.backend.product.entity.Currency;
+import org.springframework.stereotype.Component;
 
+@Component
 public class ProductMapper {
 
     public CurrencyResponse toCurrencyResponse(Currency currency){
