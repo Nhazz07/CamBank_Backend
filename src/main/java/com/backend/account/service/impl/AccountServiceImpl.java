@@ -134,6 +134,5 @@ public class AccountServiceImpl implements AccountService {
         } while (accountRepository.existsByAccountNumber(candidate));
         return candidate;
     }
-
     }
 

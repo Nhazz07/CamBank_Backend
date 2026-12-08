@@ -62,4 +62,29 @@ public class AccountController {
         );
         return ResponseEntity.ok(responses);
     }
+    @GetMapping("/number/{accountNumber}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'TELLER')")
+    public ResponseEntity<ApiResponse<AccountResponse>> getByAccountNumber(@PathVariable String accountNumber){
+        AccountResponse accountResponse = accountService.getAccountNumber(accountNumber);
+
+        ApiResponse<AccountResponse> response = new ApiResponse<>(
+                true,
+                "Account retrieved successfully",
+                accountResponse
+        );
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/customer/{customerId}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'TELLER')")
+    public ResponseEntity<ApiResponse<List<AccountResponse>>> getCustomerId(@PathVariable Long customerId){
+        List<AccountResponse> accountResponses = accountService.getAccountsByCustomers(customerId);
+
+        ApiResponse<List<AccountResponse>> response = new ApiResponse<>(
+                true,
+                "Customer account retrieved successfully",
+                accountResponses
+        );
+        return ResponseEntity.ok(response);
+    }
 }
