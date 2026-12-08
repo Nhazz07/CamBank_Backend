@@ -11,7 +11,7 @@ public interface AccountService {
     AccountResponse openAccount(OpenAccountRequest request);
     AccountResponse updateAccountStatus(Long accountId, UpdateAccountRequest request);
     AccountResponse getAccountNumber(String accountNumber);
-    List<AccountResponse> getAccountByCustomers(Long customerId);
+    List<AccountResponse> getAccountsByCustomers(Long customerId);
     List<AccountResponse> getMyAccounts(Long userId);
     String generateUniqueAccountNumber();
 }
